@@ -10,7 +10,8 @@ jobs:
       - uses: superfly/flyctl-actions/setup-flyctl@master
       - name: Destroy preview app
         run: |
-          flyctl apps destroy -y "setcookie-staging-${{ github.event.number }}"
+          app_name="setcookie-staging-${{ github.event.number }}"
+          flyctl apps list | grep "$app_name" && flyctl apps destroy -y "$app_name"
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 
